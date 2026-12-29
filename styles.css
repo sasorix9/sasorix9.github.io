@@ -68,14 +68,13 @@ abbr[title] { text-decoration: none; }
   background: #fff;
   border-bottom: 1px solid var(--line);
 }
-.masthead-inner, .author, nav, .resources, .demo-caption, .pager, .viewer-heading, .viewer-caption, footer {
+.masthead-inner, nav, .resources, .demo-caption, .pager, .viewer-heading, .viewer-caption, footer {
   display: flex;
   align-items: center;
 }
 .masthead-inner, .demo-caption, .viewer-heading, .viewer-caption, footer { justify-content: space-between; }
 .masthead-inner { height: calc(var(--header) - 1px); }
-.author { gap: 11px; font-size: 1.17rem; font-weight: 650; letter-spacing: -.038em; }
-.author img { width: 34px; margin-bottom: -2px; }
+.author { font-size: 1.17rem; font-weight: 650; letter-spacing: -.038em; }
 nav { gap: clamp(1.7rem, 3vw, 3.25rem); }
 nav a {
   padding: 12px 0;
@@ -98,23 +97,12 @@ nav a[aria-current]::after {
 .hero, .section { display: grid; grid-template-columns: var(--columns); gap: var(--gutter); align-items: center; }
 .hero { padding-block: clamp(48px, 5.2vw, 86px) clamp(43px, 4.3vw, 74px); }
 .intro { padding-bottom: 1.4rem; }
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: .8rem;
-  font-size: .8rem;
-  font-weight: 600;
-  letter-spacing: .125em;
-  text-transform: uppercase;
-  color: #56595e;
-}
-.kicker::before { content: ""; width: 32px; height: 2px; background: var(--accent); }
 h1 {
   font-size: clamp(3.125rem, 4.95vw, 4.63rem);
   font-weight: 610;
   line-height: 1.055;
   letter-spacing: -.063em;
-  margin: .34em 0 .32em -.05em;
+  margin: 0 0 .32em -.05em;
 }
 .summary {
   font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
@@ -331,7 +319,6 @@ dialog[data-album="real"] #media { min-width: min(92vw, 330px); }
 @media (max-width: 890px) {
   :root { --header: 68px; }
   .action { min-height: 46px; padding: 0 .9rem; gap: 8px; font-size: .9rem; }
-  .kicker { font-size: .75rem; }
   h1 { font-size: 5.05vw; }
   .summary { font-size: 1rem; }
   .section { grid-template-columns: 1fr; gap: 28px; }
@@ -348,7 +335,7 @@ dialog[data-album="real"] #media { min-width: min(92vw, 330px); }
 @media (max-width: 760px) {
   :root { --pad: 6vw; --header: 68px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 42px 30px; }
-  h1 { font-size: clamp(2.6rem, 10.55vw, 4.3rem); margin-block: .32em; }
+  h1 { font-size: clamp(2.6rem, 10.55vw, 4.3rem); }
   .summary { font-size: 1.08rem; max-width: 30em; line-height: 1.5; }
   .resources { margin-top: 1.4rem; }
   .action { padding: 0 1.1rem; }
@@ -366,14 +353,11 @@ dialog[data-album="real"] #media { min-width: min(92vw, 330px); }
 @media (max-width: 620px) {
   :root { --header: 96px; --pad: 5.6vw; }
   .masthead-inner { flex-direction: column; align-items: start; justify-content: center; }
-  .author { padding-top: 9px; gap: 8px; }
-  .author img { width: 30px; }
+  .author { padding-top: 9px; }
   nav { justify-content: space-between; width: 100%; gap: .55rem; }
   nav a { padding-block: 13px; font-size: .89rem; }
   nav a[aria-current]::after { bottom: 0; }
   .hero { padding-top: 34px; gap: 31px; }
-  .kicker { font-size: .75rem; gap: .65rem; }
-  .kicker::before { width: 25px; }
   .controls { gap: 8px; padding: 30px 7px 2px; font-size: .75rem; }
   .controls button { width: 28px; }
   .controls .icon { width: 19px; }
