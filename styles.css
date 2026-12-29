@@ -256,10 +256,10 @@ h2 { font-size: clamp(2rem, 2.75vw, 2.6rem); letter-spacing: -.05em; font-weight
 .track i { display: block; background: #96999b; height: 100%; border-radius: inherit; }
 .ours th, .ours td:last-child { font-weight: 630; }
 .ours i { background: var(--accent); }
-.gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .media-link { line-height: 1.4; }
 .thumbnail { position: relative; margin-bottom: 12px; }
-.thumbnail img { width: 100%; aspect-ratio: .92; object-fit: cover; border-radius: 8px; }
+.thumbnail img { width: 100%; aspect-ratio: 1.2; object-fit: cover; border-radius: 8px; }
 .thumbnail .icon {
   color: #fff;
   background: rgb(0 0 0 / 60%);
@@ -304,8 +304,7 @@ dialog[data-album="real"] #media { min-width: min(92vw, 330px); }
   :root { --pad: 4.6vw; --gutter: 3.5vw; --header: 74px; }
   .intro { padding-bottom: 0; }
   .resources { margin-top: 1.6rem; }
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
-  .thumbnail img { aspect-ratio: 1.55; }
+  .thumbnail img { aspect-ratio: 1; }
   .observations img { aspect-ratio: 1.25; object-fit: cover; }
   .section-copy p { line-height: 1.56; }
   .controls { gap: 10px; padding: 36px 11px 6px; }
@@ -324,8 +323,7 @@ dialog[data-album="real"] #media { min-width: min(92vw, 330px); }
   .section { grid-template-columns: 1fr; gap: 28px; }
   .section-copy p { max-width: 65ch; }
   .observations img { aspect-ratio: auto; }
-  .gallery { grid-template-columns: repeat(4, minmax(0,1fr)); }
-  .thumbnail img { aspect-ratio: .96; }
+  .thumbnail img { aspect-ratio: 1.25; }
   .demo-caption { font-size: .92rem; }
   .pager { gap: 10px; }
   .metrics dt { font-size: .82rem; }
@@ -346,8 +344,6 @@ dialog[data-album="real"] #media { min-width: min(92vw, 330px); }
   .metrics div:nth-child(3) { border-left: none; }
   .metrics dt { font-size: .875rem; }
   .section { padding-block: 44px; }
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .thumbnail img { aspect-ratio: 1.25; }
   .player { border-radius: 9px; }
 }
 @media (max-width: 620px) {
@@ -377,6 +373,11 @@ dialog[data-album="real"] #media { min-width: min(92vw, 330px); }
   .metrics dd { font-size: 1.95rem; }
   .metrics dt { font-size: .82rem; }
 }
+@media (max-width: 540px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .gallery [data-album="setup"] { grid-column: 1 / -1; }
+  .gallery [data-album="setup"] img { aspect-ratio: 1.85; }
+}
 @media (max-width: 380px) {
   .resources { gap: 8px; }
   .action { padding: 0 .6rem; gap: .4rem; font-size: .84rem; }
@@ -401,10 +402,6 @@ dialog[data-album="real"] #media { min-width: min(92vw, 330px); }
   .intro .action { padding-inline: .52rem; font-size: .84rem; gap: .32rem; }
 }
 
-/* Project navigation */
-.section-links { display: flex; gap: 1.55rem; margin-top: 1.3rem; }
-.section-links a { color: var(--muted); font-size: .91rem; font-weight: 500; }
-.section-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 dialog[data-album="test"] #media { min-width: min(90vw, 420px); }
 
 /* Portfolio and OpenTac */
@@ -542,8 +539,6 @@ dialog[data-album="test"] #media { min-width: min(90vw, 420px); }
   .project-row { padding-block: 32px; row-gap: 26px; }
   .project-row figcaption { font-size: .86rem; margin-top: 9px; }
   .photo { border-radius: 8px; }
-  .section-links { gap: 1.2rem; }
-  .section-links a { font-size: .87rem; }
 }
 @media (max-width: 360px), (min-width: 821px) and (max-width: 860px) {
   .copy .action, .copy .action.primary { padding-inline: 9px; font-size: .81rem; gap: 5px; }
