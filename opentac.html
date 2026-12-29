@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTac Sensor Replication | Wenhao Zhang</title>
+  <meta name="description" content="Assembly of an OpenTac tactile sensor, installation on a gripper finger, and a bench test of the contact response.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/inter.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="project.js?v=2" defer></script>
+</head>
+<body id="top" class="portfolio">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4.8c0-1.32 1.07-1.97 2.26-1.27l12.08 7.19a1.47 1.47 0 0 1 0 2.56L7.76 20.47c-1.19.7-2.26.05-2.26-1.27z"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></g></symbol>
+    <symbol id="expand-icon" viewBox="0 0 24 24"><path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15"/></symbol>
+    <symbol id="shrink-icon" viewBox="0 0 24 24"><path d="M9 3.5V9H3.5m17 0H15V3.5m0 17V15h5.5m-17 0H9v5.5"/></symbol>
+    <symbol id="back-icon" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="forward-icon" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="author" href="index.html">Wenhao Zhang</a>
+      <nav aria-label="Projects">
+        <a href="index.html">Projects</a>
+        <a href="occlusion-recovery.html">Occlusion Recovery</a>
+        <a href="opentac.html" aria-current="page">OpenTac</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="project-row detail" aria-labelledby="title">
+      <div class="copy">
+        <h1 id="title">OpenTac Sensor<br>Replication</h1>
+        <p>This build follows the open-source OpenTac design by Slepyan et al. at Johns Hopkins University and MIT.</p>
+        <p>The sensor was assembled and fitted to one finger of a robot gripper. During a bench test, a thumb press produced a bright spot on the contact map.</p>
+        <div class="resources">
+          <a class="action" href="https://opentac.github.io/" target="_blank" rel="noopener">Original OpenTac project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <figure class="demo" id="test">
+        <div class="player sensor-test" id="player">
+          <video id="trial" muted playsinline controls preload="metadata" src="assets/opentac.mp4" poster="assets/press.webp"
+            aria-label="A thumb presses the tactile sensor. Colored cells on the contact map show the response."></video>
+          <div class="test-cover" aria-hidden="true">
+            <img src="assets/press.webp" alt="">
+            <img src="assets/contact-map.webp" alt="">
+          </div>
+          <div class="controls" hidden>
+            <button type="button" id="play" aria-label="Play demonstration"><svg class="icon" aria-hidden="true"><use href="#play-icon"/></svg></button>
+            <span class="time"><span id="elapsed">0:00</span><span class="slash"> / </span><span id="duration">0:07</span></span>
+            <input id="seek" aria-label="Video position" type="range" min="0" max="7" step="0.01" value="0">
+            <button type="button" id="expand" aria-label="Enter fullscreen"><svg class="icon" aria-hidden="true"><use href="#expand-icon"/></svg></button>
+          </div>
+        </div>
+        <figcaption>Sensor press at 0:01 and contact map at 0:03.</figcaption>
+      </figure>
+    </section>
+    <section class="assembly" id="assembly" aria-labelledby="assembly-title">
+      <h2 id="assembly-title">Gripper assembly</h2>
+      <div class="stages">
+        <figure>
+          <a class="photo" href="assets/gripper-base.webp" data-album="tactile" data-slide="0" aria-label="Enlarge photo of original gripper">
+            <img src="assets/gripper-base.webp" alt="Original gripper">
+          </a>
+          <figcaption>Original gripper</figcaption>
+        </figure>
+        <figure>
+          <a class="photo" href="assets/sensor.webp" data-album="tactile" data-slide="1" aria-label="Enlarge photo of OpenTac sensor and readout board">
+            <img src="assets/sensor.webp" alt="OpenTac sensor and readout board">
+          </a>
+          <figcaption>OpenTac sensor and readout board</figcaption>
+        </figure>
+        <figure>
+          <a class="photo" href="assets/gripper.webp" data-album="tactile" data-slide="2" aria-label="Enlarge photo of sensor mounted on the right finger">
+            <img src="assets/gripper.webp" alt="Sensor mounted on the right finger">
+          </a>
+          <figcaption>Sensor mounted on the right finger</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Wenhao Zhang</span><a href="#top">Back to top</a></footer>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-heading">
+      <h3 id="viewer-title"></h3>
+      <button type="button" aria-label="Close" id="close" autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div id="media"></div>
+    <div class="viewer-caption">
+      <span id="description" aria-live="polite"></span>
+      <div class="pager" hidden>
+        <button type="button" data-step="-1" aria-label="Previous image"><svg class="icon" aria-hidden="true"><use href="#back-icon"/></svg></button>
+        <span id="page"></span>
+        <button type="button" data-step="1" aria-label="Next image"><svg class="icon" aria-hidden="true"><use href="#forward-icon"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

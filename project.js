@@ -6,15 +6,19 @@ const toggle = $('#play');
 const seek = $('#seek');
 const expand = $('#expand');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const viewer = $('#viewer');
 const tasks = ['apple', 'orange'];
 let task = 0;
-let shouldPlay = !reducedMotion.matches;
+let shouldPlay = video.hasAttribute('data-autoplay') && !reducedMotion.matches;
 let visible = true;
 
 function playback() {
-  if (shouldPlay && visible && !document.hidden) {
+  if (shouldPlay && visible && !document.hidden && !viewer.open) {
     video.play().catch(error => {
-      if (error.name !== 'AbortError') updateButton();
+      if (error.name !== 'AbortError') {
+        shouldPlay = false;
+        updateButton();
+      }
     });
   } else {
     video.pause();
@@ -23,6 +27,7 @@ function playback() {
 
 function updateButton() {
   const paused = video.paused;
+  player.classList.toggle('show-cover', paused && video.currentTime === 0);
   toggle.setAttribute('aria-label', paused ? 'Play demonstration' : 'Pause demonstration');
   $('use', toggle).setAttribute('href', paused ? '#play-icon' : '#pause-icon');
 }
@@ -37,7 +42,7 @@ function time(seconds) {
 }
 
 function updateTime() {
-  const duration = video.duration || 12;
+  const duration = video.duration || Number(seek.max);
   seek.max = duration;
   seek.value = video.currentTime;
   seek.style.setProperty('--played', (100 * video.currentTime / duration) + '%');
@@ -70,6 +75,12 @@ toggle.addEventListener('click', toggleVideo);
 video.addEventListener('click', toggleVideo);
 video.addEventListener('pause', updateButton);
 video.addEventListener('play', updateButton);
+video.addEventListener('ended', () => {
+  shouldPlay = false;
+  video.currentTime = 0;
+  updateButton();
+});
+video.addEventListener('seeked', updateButton);
 video.addEventListener('loadedmetadata', updateTime);
 video.addEventListener('timeupdate', updateTime);
 seek.addEventListener('input', () => { video.currentTime = Number(seek.value); });
@@ -86,8 +97,11 @@ function updateExpandButton() {
 // Some embedded browsers expose the fullscreen API but reject requests.
 function expandInPage(active) {
   player.classList.toggle('expanded', active);
-  document.querySelectorAll('header, .intro, .demo-caption, .metrics, .section, footer')
-    .forEach(element => { element.inert = active; });
+  for (let el = player; el !== document.body; el = el.parentElement) {
+    for (const sibling of el.parentElement.children) {
+      if (sibling !== el) sibling.inert = active;
+    }
+  }
   updateExpandButton();
   expand.focus({ preventScroll: true });
 }
@@ -109,8 +123,10 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('visibilitychange', playback);
 reducedMotion.addEventListener('change', () => {
-  shouldPlay = !reducedMotion.matches;
-  playback();
+  if (video.hasAttribute('data-autoplay')) {
+    shouldPlay = !reducedMotion.matches;
+    playback();
+  }
 });
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
@@ -120,7 +136,9 @@ if ('IntersectionObserver' in window) {
 }
 video.controls = false;
 $('.controls').hidden = false;
-$('.demo .pager').hidden = false;
+const pager = $('.demo .pager');
+if (pager) pager.hidden = false;
+updateButton();
 updateTime();
 playback();
 
@@ -135,17 +153,17 @@ const albums = {
   },
   real: { title: 'GELLO teleoperation', video: 'teleoperation' },
   sim: { title: 'MuJoCo simulation', video: 'simulation' },
+  test: { title: 'OpenTac press test', video: 'opentac', poster: 'press' },
   tactile: {
-    title: 'Tactile gripper prototype',
+    title: 'Gripper assembly',
     slides: [
-      ['gripper', 'Sensor mounted on the gripper'],
       ['gripper-base', 'Original gripper'],
-      ['sensor', 'Assembled fingertip']
+      ['sensor', 'OpenTac sensor and readout board'],
+      ['gripper', 'Sensor mounted on the right finger']
     ]
   }
 };
 
-const viewer = $('#viewer');
 const media = $('#media');
 const description = $('#description');
 let album, slide;
@@ -162,7 +180,8 @@ function showSlide(step) {
   pageNumber($('#page'), slide, count);
 }
 
-function openAlbum(key) {
+function openAlbum(key, start = 0) {
+  video.pause();
   album = albums[key];
   viewer.dataset.album = key;
   $('#viewer-title').textContent = album.title;
@@ -173,23 +192,23 @@ function openAlbum(key) {
     clip.muted = true;
     clip.playsInline = true;
     clip.setAttribute('aria-label', album.title);
-    clip.poster = 'assets/' + album.video + '.webp';
+    clip.poster = 'assets/' + (album.poster || album.video) + '.webp';
     clip.src = 'assets/' + album.video + '.mp4';
     media.replaceChildren(clip);
     description.textContent = '';
     clip.play().catch(() => {});
   } else {
-    slide = 0;
+    slide = start;
     showSlide(0);
   }
   viewer.showModal();
 }
 
-document.querySelectorAll('.media-link').forEach(link => {
+document.querySelectorAll('a[data-album]').forEach(link => {
   link.addEventListener('click', event => {
     if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    openAlbum(link.dataset.album);
+    openAlbum(link.dataset.album, Number(link.dataset.slide || 0));
   });
 });
 viewer.querySelectorAll('[data-step]').forEach(button => {
@@ -204,30 +223,7 @@ $('#close').addEventListener('click', () => viewer.close());
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();
 });
-viewer.addEventListener('close', () => media.replaceChildren());
-
-const links = [...document.querySelectorAll('nav a')];
-const sections = links.map(link => $(link.hash));
-const header = $('.masthead');
-function highlightSection() {
-  const fromTop = header.offsetHeight + window.innerHeight * 0.24;
-  const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-  let current = 0;
-  sections.forEach((section, index) => {
-    if (section.getBoundingClientRect().top <= fromTop) current = index;
-  });
-  if (bottom) {
-    const target = links.findIndex(link => link.hash === location.hash);
-    const atLimit = target > 0 && sections[target].getBoundingClientRect().top >= header.offsetHeight - 2;
-    current = atLimit ? target : sections.length - 1;
-  }
-  links.forEach((link, index) => {
-    if (current === index) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-}
-window.addEventListener('scroll', highlightSection, { passive: true });
-window.addEventListener('resize', highlightSection);
-window.addEventListener('hashchange', highlightSection);
-window.addEventListener('pageshow', highlightSection);
-highlightSection();
+viewer.addEventListener('close', () => {
+  media.replaceChildren();
+  playback();
+});
