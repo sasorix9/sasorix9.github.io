@@ -27,7 +27,6 @@ function playback() {
 
 function updateButton() {
   const paused = video.paused;
-  player.classList.toggle('show-cover', paused && video.currentTime === 0);
   toggle.setAttribute('aria-label', paused ? 'Play demonstration' : 'Pause demonstration');
   $('use', toggle).setAttribute('href', paused ? '#play-icon' : '#pause-icon');
 }
@@ -151,9 +150,9 @@ const albums = {
       ['system', 'Data collection, fine-tuning and deployment']
     ]
   },
-  real: { title: 'GELLO teleoperation', video: 'teleoperation' },
-  sim: { title: 'MuJoCo simulation', video: 'simulation' },
-  test: { title: 'OpenTac press test', video: 'opentac', poster: 'press' },
+  real: { title: 'GELLO teleoperation' },
+  sim: { title: 'MuJoCo simulation' },
+  test: { title: 'OpenTac press test' },
   tactile: {
     title: 'Gripper assembly',
     slides: [
@@ -180,25 +179,26 @@ function showSlide(step) {
   pageNumber($('#page'), slide, count);
 }
 
-function openAlbum(key, start = 0) {
+function openAlbum(link) {
   video.pause();
+  const key = link.dataset.album;
   album = albums[key];
   viewer.dataset.album = key;
   $('#viewer-title').textContent = album.title;
   $('.pager', viewer).hidden = !album.slides;
-  if (album.video) {
+  if (!album.slides) {
     const clip = document.createElement('video');
     clip.controls = true;
     clip.muted = true;
     clip.playsInline = true;
     clip.setAttribute('aria-label', album.title);
-    clip.poster = 'assets/' + (album.poster || album.video) + '.webp';
-    clip.src = 'assets/' + album.video + '.mp4';
+    clip.poster = link.dataset.poster || $('img', link).src;
+    clip.src = link.href;
     media.replaceChildren(clip);
     description.textContent = '';
     clip.play().catch(() => {});
   } else {
-    slide = start;
+    slide = Number(link.dataset.slide || 0);
     showSlide(0);
   }
   viewer.showModal();
@@ -208,7 +208,7 @@ document.querySelectorAll('a[data-album]').forEach(link => {
   link.addEventListener('click', event => {
     if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    openAlbum(link.dataset.album, Number(link.dataset.slide || 0));
+    openAlbum(link);
   });
 });
 viewer.querySelectorAll('[data-step]').forEach(button => {

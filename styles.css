@@ -456,7 +456,7 @@ dialog[data-album="test"] #media { min-width: min(90vw, 420px); }
 .portfolio .player video { object-position: 50% 43%; }
 .portfolio .demo:has(.expanded)::before { aspect-ratio: 1.92; }
 .photo { display: block; position: relative; overflow: hidden; background: #f5f5f5; }
-.photo img, .test-cover img { width: 100%; height: 100%; object-fit: cover; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
 .tactile-preview, .stages { display: grid; gap: 14px; }
 .tactile-preview { grid-template-columns: minmax(0,1.31fr) minmax(0,1fr); }
 .tactile-preview .photo { height: min(23.9vw,344px); }
@@ -484,20 +484,29 @@ dialog[data-album="test"] #media { min-width: min(90vw, 420px); }
 .detail .copy p { font-size: clamp(1rem,1.28vw,1.125rem); max-width: 26em; line-height: 1.55; }
 .detail .resources { margin-top: 26px; }
 .detail figcaption { font-size: .91rem; }
-.detail .player, .detail .demo:has(.expanded)::before { aspect-ratio: 1.785; }
-.sensor-test { background: #171819; }
-.portfolio .sensor-test video { object-fit: contain; object-position: center; }
-.test-cover {
-  display: none;
-  position: absolute;
-  inset: 0;
-  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
-  grid-template-rows: minmax(0,1fr);
-  gap: 3px;
-  background: white;
-  pointer-events: none;
+.detail .demo:has(.expanded)::before { aspect-ratio: 16 / 9; padding-bottom: 44px; box-sizing: content-box; }
+.portfolio .sensor-test {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: auto;
+  background: #171819;
+  outline: 1px solid rgb(0 0 0 / 10%);
+  outline-offset: -1px;
 }
-.sensor-test.show-cover:not(:fullscreen, .expanded) .test-cover { display: grid; }
+.portfolio .sensor-test video {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
+}
+.sensor-test .controls {
+  position: static;
+  flex: none;
+  padding-block: 2px;
+  background: #171819;
+}
 .portfolio .player:is(:fullscreen,.expanded) { border-radius: 0; }
 .portfolio .player:is(:fullscreen,.expanded) video { object-position: center; }
 .assembly { padding-block: 48px 55px; }

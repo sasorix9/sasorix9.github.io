@@ -7,8 +7,8 @@
   <meta name="description" content="Assembly of an OpenTac tactile sensor, installation on a gripper finger, and a bench test of the contact response.">
   <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="project.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="project.js?v=3" defer></script>
 </head>
 <body id="top" class="portfolio">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,27 +34,24 @@
       <div class="copy">
         <h1 id="title">OpenTac Sensor<br>Replication</h1>
         <p>This build follows the open-source OpenTac design by Slepyan et al. at Johns Hopkins University and MIT.</p>
-        <p>The sensor was assembled and fitted to one finger of a robot gripper. During a bench test, a thumb press produced a bright spot on the contact map.</p>
+        <p>The sensor was assembled and fitted to one finger of a robot gripper. The contact map shows which cells respond to a thumb press.</p>
         <div class="resources">
           <a class="action" href="https://opentac.github.io/" target="_blank" rel="noopener">Original OpenTac project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
       </div>
       <figure class="demo" id="test">
         <div class="player sensor-test" id="player">
-          <video id="trial" muted playsinline controls preload="metadata" src="assets/opentac.mp4" poster="assets/press.webp"
-            aria-label="A thumb presses the tactile sensor. Colored cells on the contact map show the response."></video>
-          <div class="test-cover" aria-hidden="true">
-            <img src="assets/press.webp" alt="">
-            <img src="assets/contact-map.webp" alt="">
-          </div>
+          <video id="trial" muted playsinline controls preload="metadata" width="1440" height="810"
+            src="assets/opentac.mp4?v=2" poster="assets/contact-map.webp?v=2"
+            aria-label="A thumb presses the tactile sensor on the left. Colored cells on the right show the contact response."></video>
           <div class="controls" hidden>
             <button type="button" id="play" aria-label="Play demonstration"><svg class="icon" aria-hidden="true"><use href="#play-icon"/></svg></button>
-            <span class="time"><span id="elapsed">0:00</span><span class="slash"> / </span><span id="duration">0:07</span></span>
-            <input id="seek" aria-label="Video position" type="range" min="0" max="7" step="0.01" value="0">
+            <span class="time"><span id="elapsed">0:00</span><span class="slash"> / </span><span id="duration">0:05</span></span>
+            <input id="seek" aria-label="Video position" type="range" min="0" max="5.4" step="0.01" value="0">
             <button type="button" id="expand" aria-label="Enter fullscreen"><svg class="icon" aria-hidden="true"><use href="#expand-icon"/></svg></button>
           </div>
         </div>
-        <figcaption>Sensor press at 0:01 and contact map at 0:03.</figcaption>
+        <figcaption>Sensor press (left) and contact map (right).</figcaption>
       </figure>
     </section>
     <section class="assembly" id="assembly" aria-labelledby="assembly-title">
